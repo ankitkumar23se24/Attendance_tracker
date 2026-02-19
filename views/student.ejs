@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Dashboard</title>
+  <style>
+    body { font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; padding: 20px; }
+    table { border-collapse: collapse; margin-top: 20px; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+    th { background-color: #f4f4f4; }
+  </style>
+</head>
+<body>
+
+<h2>Welcome, <%= user.name.toUpperCase() %></h2>
+
+<h3>Your Attendance</h3>
+
+<% if (!attendance || attendance.length === 0) { %>
+  <p>No attendance records found.</p>
+<% } else { %>
+  <table>
+    <thead>
+      <tr>
+        <th>Class</th>
+        <th>Date</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% attendance.forEach(att => { %>
+        <tr>
+          <td><%= att.class.className %></td>
+          <td><%= att.date.toDateString() %></td>
+          <td><%= att.status %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+</body>
+</html>

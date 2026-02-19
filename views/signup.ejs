@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Signup</title>
+
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      label {
+        display: block;
+        margin-top: 10px;
+      }
+
+      input, select {
+        margin-top: 5px;
+        padding: 5px;
+        width: 250px;
+      }
+
+      button {
+        margin-top: 15px;
+        padding: 6px 12px;
+      }
+    </style>
+
+    <script>
+      function toggleRollNumber() {
+        const role = document.getElementById("role").value;
+        const rollDiv = document.getElementById("rollDiv");
+
+        rollDiv.style.display = role === "student" ? "block" : "none";
+      }
+    </script>
+  </head>
+
+  <body>
+    <% if (locals.error) { %>
+      <div class="error"><%= error %></div>
+    <% } %>
+    <h1>Signup</h1>
+
+    <form action="/user/signup" method="POST">
+      
+      <label>Full Name</label>
+      <input type="text" required name="name" />
+
+      <label>Email</label>
+      <input type="email" required name="email" />
+
+      <label>Password</label>
+      <input type="password" required name="password" />
+
+      <label>Role</label>
+      <select name="role" id="role" required onchange="toggleRollNumber()">
+        <option value="">Select Role</option>
+        <option value="student">Student</option>
+        <option value="teacher">Teacher</option>
+      </select>
+
+      <div id="rollDiv" style="display: none;">
+        <label>Roll Number</label>
+        <input type="text" name="rollNumber" placeholder="23/XX/XXX (ex 23/SE/024)" />
+      </div>
+
+      <button type="submit">Signup</button>
+    </form>
+
+  </body>
+</html>
